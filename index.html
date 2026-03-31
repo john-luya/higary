@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你好，王小喆</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=LXGW+WenKai:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #f5f0e8;
+    --bg-card: #fffdf8;
+    --bg-hero: #3a4a5c;
+    --text: #3a3530;
+    --text-light: #6b6259;
+    --text-faint: #9e9487;
+    --accent: #8b6a5a;
+    --accent-light: #b08d7a;
+    --gold: #c9a96e;
+    --border: #e2dbd0;
+    --border-light: #eee8de;
+    --quote-bg: rgba(139,106,90,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 2;
+    font-size: 17px;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* === Hero === */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(135deg, #2a3040 0%, #3a4a5c 40%, #4a5a6a 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 25% 85%, rgba(201,169,110,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse at 75% 25%, rgba(245,230,200,0.06) 0%, transparent 50%);
+  }
+
+  /* Rain streaks */
+  .rain {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .rain span {
+    position: absolute;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(200,200,220,0.15), transparent);
+    animation: rain-fall linear infinite;
+  }
+  @keyframes rain-fall {
+    0% { transform: translateY(-100%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 8% 48px;
+  }
+
+  .hero-label {
+    font-family: 'LXGW WenKai', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: rgba(201,169,110,0.7);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 600;
+    color: #f0e6d2;
+    line-height: 1.4;
+    letter-spacing: 2px;
+  }
+
+  .hero-subtitle {
+    font-family: 'LXGW WenKai', serif;
+    font-size: 14px;
+    color: rgba(220,210,190,0.5);
+    margin-top: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* === Main === */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 60px 24px 120px;
+  }
+
+  /* === Preface card === */
+  .preface-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 36px 32px 28px;
+    margin-bottom: 56px;
+    position: relative;
+  }
+
+  .preface-card::before {
+    content: '"';
+    position: absolute;
+    top: -8px;
+    right: 24px;
+    font-size: 72px;
+    font-family: Georgia, serif;
+    color: var(--border);
+    line-height: 1;
+  }
+
+  .preface-label {
+    font-family: 'LXGW WenKai', serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--text-faint);
+    margin-bottom: 12px;
+  }
+
+  .preface-text {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.9;
+    font-weight: 400;
+  }
+
+  /* === Body text === */
+  .body-text {
+    font-size: 17px;
+    line-height: 2;
+    margin-bottom: 28px;
+    text-align: justify;
+    color: var(--text);
+  }
+
+  .drop-cap::first-letter {
+    float: left;
+    font-size: 3.2em;
+    line-height: 0.85;
+    padding-right: 8px;
+    padding-top: 4px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* === Pull quote === */
+  .pull-quote {
+    font-size: 19px;
+    line-height: 2;
+    color: var(--accent);
+    border-left: 3px solid var(--accent-light);
+    padding: 16px 0 16px 24px;
+    margin: 40px 0;
+    background: var(--quote-bg);
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  /* === Section break === */
+  .section-break {
+    text-align: center;
+    margin: 48px 0;
+    color: var(--text-faint);
+    font-size: 14px;
+    letter-spacing: 12px;
+  }
+  .section-break::before {
+    content: '✦';
+  }
+
+  /* === Signoff === */
+  .signoff {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    font-size: 16px;
+    line-height: 2.2;
+    color: var(--text-light);
+  }
+  .signoff .sep {
+    color: var(--text-faint);
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+  }
+
+  .signature {
+    margin-top: 48px;
+    text-align: right;
+    padding-right: 12px;
+  }
+  .signature .name-label {
+    font-family: 'LXGW WenKai', serif;
+    font-size: 13px;
+    color: var(--text-faint);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .signature .real-name {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 3px;
+  }
+
+  /* === Reveal animation === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === Footer === */
+  .page-footer {
+    text-align: center;
+    padding: 40px 24px 60px;
+    font-family: 'LXGW WenKai', serif;
+    font-size: 12px;
+    color: var(--text-faint);
+    letter-spacing: 2px;
+  }
+
+  /* === Gradient mask === */
+  .mask-top, .mask-bottom {
+    position: fixed;
+    left: 0; right: 0;
+    pointer-events: none;
+    z-index: 10;
+    transition: opacity 0.5s ease;
+  }
+  .mask-top {
+    top: 0;
+    height: 38vh;
+    background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 20%, transparent 100%);
+  }
+  .mask-bottom {
+    bottom: 0;
+    height: 38vh;
+    background: linear-gradient(to top, var(--bg) 0%, var(--bg) 20%, transparent 100%);
+  }
+  .mask-off .mask-top,
+  .mask-off .mask-bottom {
+    opacity: 0;
+  }
+
+  .hero { position: relative; z-index: 11; }
+
+  /* Toggle button */
+  .toggle-btn {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #fffdf8; border: 1px solid #e2dbd0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; cursor: pointer; z-index: 999;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .toggle-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+
+  /* === Responsive === */
+  @media (max-width: 600px) {
+    main { padding: 40px 20px 100px; }
+    .hero { height: 320px; }
+    .hero-content { padding: 0 6% 36px; }
+    .preface-card { padding: 28px 20px 20px; }
+    .body-text { font-size: 16px; }
+    .pull-quote { font-size: 17px; padding-left: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="rain" id="rain"></div>
+  <div class="hero-content">
+    <div class="hero-label">一封迟来的信</div>
+    <h1 class="hero-title">你好，王小喆</h1>
+    <div class="hero-subtitle">长沙 · 雨季 · 写给你的话</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- Preface -->
+  <div class="preface-card reveal">
+    <div class="preface-label">写在前面</div>
+    <p class="preface-text">最近工作占据了我绝大部分心智，所以当时答应你给你反馈，一直没来得及写。长沙的雨季好像没有尽头。淅淅沥沥的雨声，键盘的敲击声，均匀的呼吸声，内心平静，身体稍带倦意的写下这些文字。</p>
+  </div>
+
+  <div class="reveal">
+    <p class="body-text drop-cap">我在想，你想要怎样的回答呢？我实在是很擅长猜测别人的内心，几乎是带着一种肯定地明白对方想要怎样的回答，想起来昨天绯闻发消息给我："你现在有什么迷惑的事情吗？可以直接告诉我，不用猜我想听什么"。我看到这行文字觉得，嘿你比我还擅长做这件事，你个老狐狸，这些是题外话了。</p>
+  </div>
+
+  <div class="section-break"></div>
+
+  <div class="reveal">
+    <p class="body-text">其实，我几乎是笃定地相信我们会相互吸引。从心理层面来说，我们每个人都在原生家庭上有缺失的部分。你是长期被扼杀自我，我是高期待没有家庭温情。你渴望被看到你的灵魂，认可你的需求，像一颗小小的萌芽想要生长的空间。而我现在的高驱动里其实是一种不安全感，如果不够强大就会陷入危险的境地，但其实我内在小孩依旧单纯地想要任性，想要被温柔的对待。这么看来，我们的需求大致上都有被满足。</p>
+  </div>
+
+  <div class="reveal">
+    <p class="body-text">我以为我想要一个引导型的恋人，但回头看看我在亲密关系中，原来我才是那个引导型。我始终觉得，人有经历才能有所成长，相对来说，我经历了一些事，因为经历过才有感悟，但我不愿意成为一个说教者，每个人的成长环境，性格特征不一样，所以我会提供建议但不强求，希望你在和我的相处中能健康舒适，有什么话可以直接和我说。</p>
+  </div>
+
+  <div class="section-break"></div>
+
+  <div class="reveal">
+    <p class="pull-quote">我接受全部的你，你的敏感多思，你的悲春伤秋，你的天真纯粹，有时候我甚至对你萌生一种保护欲，觉得世界上的人情世故让我来处理就好了。</p>
+  </div>
+
+  <div class="reveal">
+    <p class="body-text">但是我知道，你一定也有这样的能力，并且你在工作生活中会做的很好，Anyway，做你自己就好了。</p>
+  </div>
+
+  <div class="section-break"></div>
+
+  <div class="reveal">
+    <p class="body-text">我是一个复杂的人，却更是一个追求简单的人，不喜欢太过复杂的事情。和你相处起来，我有时变回小孩，和你相知相识好像不费什么力气的就被你喜欢，我也慢慢开始习惯你的存在。</p>
+  </div>
+
+  <div class="reveal">
+    <p class="body-text">我是一个长情的人，为此我需要相当一段长的时间来认识你，并把你安排到心里的那个位置。大部分人只想要索取，想要被爱想要性，只需要有人陪，满足他们的需求，便已经足够，然而这样的关系又是极其容易替代的。我不需要，也不将就，我知道你也是。</p>
+  </div>
+
+  <div class="reveal">
+    <p class="body-text">在某种意义上，网络聊天，这给了我们缓冲的时间和看到真正彼此的机会，我想你现实遇到我大概率会不知所措，你就像一只小鹿，需要先接受我的存在和肯定才能慢慢展开。</p>
+  </div>
+
+  <div class="section-break"></div>
+
+  <div class="signoff reveal">
+    <p class="sep">———</p>
+    <p>你可以相信我，我不会伤害你，也从来没有想要从你这里得到过什么，只是享受和你相识相知的过程，享受彼此的陪伴，互相温暖。</p>
+    <br>
+    <p>在这样的过程当中，希望可以慢慢确定你，可以和你有未来，目前来看，我接受你，喜欢你。</p>
+    <br>
+    <p>我知道你只需要我释放讯号，你就会义无反顾，</p>
+    <p style="font-weight:600; color:var(--accent); font-size:18px; margin-top:8px;">所以爱我吧，王喆。</p>
+  </div>
+
+  <div class="signature reveal">
+    <p class="name-label">你的</p>
+    <p class="real-name">熊莎</p>
+  </div>
+
+</main>
+
+<footer class="page-footer">写给王喆 · 长沙的雨季</footer>
+
+<div class="mask-top"></div>
+<div class="mask-bottom"></div>
+<div class="toggle-btn" title="切换阅读模式（也可按 S 键）">💡</div>
+
+<script>
+// Fade-in reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(t => {
+    if (t.isIntersecting) t.target.classList.add('visible');
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Gradient mask toggle
+const btn = document.querySelector('.toggle-btn');
+let maskOn = true;
+function toggle() {
+  maskOn = !maskOn;
+  document.body.classList.toggle('mask-off', !maskOn);
+}
+btn.addEventListener('click', toggle);
+document.addEventListener('keydown', e => {
+  if (e.key === 's' || e.key === 'S') toggle();
+});
+
+// Generate rain
+(function generateRain() {
+  const container = document.getElementById('rain');
+  for (let i = 0; i < 40; i++) {
+    const span = document.createElement('span');
+    span.style.left = Math.random() * 100 + '%';
+    span.style.height = (20 + Math.random() * 40) + 'px';
+    span.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    span.style.animationDelay = Math.random() * 3 + 's';
+    container.appendChild(span);
+  }
+})();
+</script>
+</body>
+</html>
